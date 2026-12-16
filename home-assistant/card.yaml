@@ -1,0 +1,82 @@
+# Lovelace card for the litter box (built-in cards only).
+# Dashboard -> Edit -> Add card -> Manual (YAML) -> paste.
+# Entity prefix: cat_litter_box_ (ESPHome device friendly name "Cat Litter Box"). Adjust if yours differs.
+type: vertical-stack
+cards:
+  - type: tile
+    entity: sensor.cat_litter_box_status
+    name: Litter box
+    icon: mdi:cat
+
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.cat_litter_box_cat_weight
+        name: Weight
+      - type: tile
+        entity: sensor.cat_litter_box_visits_today
+        name: Visits
+      - type: tile
+        entity: sensor.cat_litter_box_visit_duration
+        name: Last visit
+
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: button
+        name: Clean
+        icon: mdi:delete-sweep
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.cat_litter_box_clean_now
+      - type: button
+        name: Refresh
+        icon: mdi:spray
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.cat_litter_box_refresh_now
+      - type: button
+        name: Replace litter
+        icon: mdi:delete-empty
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.cat_litter_box_replace_litter
+          confirmation:
+            text: Empty all the litter into the bag?
+
+  - type: entities
+    title: Settings
+    show_header_toggle: false
+    entities:
+      - entity: switch.cat_litter_box_auto_clean
+        name: Auto clean
+      - entity: number.cat_litter_box_cleaning_delay
+        name: Delay
+      - entity: number.cat_litter_box_cleaning_interval
+        name: Interval
+      - entity: switch.cat_litter_box_night_mode
+        name: Night mode
+      - entity: switch.cat_litter_box_uv
+        name: UV
+      - entity: switch.cat_litter_box_panel_lock
+        name: Panel lock
+      - entity: switch.cat_litter_box_ir_sensor
+        name: IR sensor
+      - entity: binary_sensor.cat_litter_box_fault
+        name: Fault
+
+  - type: history-graph
+    title: Cat weight (7 days)
+    hours_to_show: 168
+    entities:
+      - entity: sensor.cat_litter_box_cat_weight
+        name: Weight

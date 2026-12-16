@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 700" width="780" height="700" font-family="Helvetica, Arial, sans-serif">
+  <title>Tuya WBR3 pinout used for the D1 mini swap</title>
+  <desc>Top view of the WBR3 module (16 x 24 mm, to scale) with the antenna at the top. Pads 1-8 on the left column from top to bottom, pads 16-9 on the right column from top to bottom.</desc>
+  <rect width="780" height="700" fill="#ffffff"/>
+  <text x="390.0" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Tuya WBR3 - top view, antenna up (to scale)</text>
+  <rect x="230" y="80" width="320" height="160" fill="#1f6fa8" stroke="#164f78" stroke-width="2"/>
+  <path d="M264 214 V106 H306 V214 H348 V106 H390 V214 H432 V106 H474 V214 H516 V214" fill="none" stroke="#9cc8e8" stroke-width="4"/>
+  <text x="390" y="234" text-anchor="middle" font-size="12" fill="#cfe5f5">PCB antenna</text>
+  <rect x="230" y="240" width="320" height="320" fill="#c8c8c8" stroke="#555" stroke-width="2.5"/>
+  <rect x="256" y="268" width="268" height="264" fill="#f2f2f2" stroke="#999"/>
+  <text x="390" y="400" text-anchor="middle" font-size="26" font-weight="bold" fill="#333">WBR3</text>
+  <text x="390" y="424" text-anchor="middle" font-size="12" fill="#666">stays on the board</text>
+  <text x="390" y="440" text-anchor="middle" font-size="12" fill="#666">(disabled via EN to GND)</text>
+  <g stroke="#555" stroke-width="1.5">
+    <rect x="220" y="248" width="20" height="24" fill="#ffffff"/>
+    <rect x="540" y="248" width="20" height="24" fill="#9fd8c9"/>
+    <rect x="220" y="288" width="20" height="24" fill="#ffffff"/>
+    <rect x="540" y="288" width="20" height="24" fill="#9fd8c9"/>
+    <rect x="220" y="328" width="20" height="24" fill="#9fd8c9"/>
+    <rect x="540" y="328" width="20" height="24" fill="#ffffff"/>
+    <rect x="220" y="368" width="20" height="24" fill="#ffffff"/>
+    <rect x="540" y="368" width="20" height="24" fill="#ffffff"/>
+    <rect x="220" y="408" width="20" height="24" fill="#ffffff"/>
+    <rect x="540" y="408" width="20" height="24" fill="#ffffff"/>
+    <rect x="220" y="448" width="20" height="24" fill="#ffffff"/>
+    <rect x="540" y="448" width="20" height="24" fill="#d9d9d9"/>
+    <rect x="220" y="488" width="20" height="24" fill="#ffffff"/>
+    <rect x="540" y="488" width="20" height="24" fill="#ffffff"/>
+    <rect x="220" y="528" width="20" height="24" fill="#f2b38c"/>
+    <rect x="540" y="528" width="20" height="24" fill="#f2b38c"/>
+  </g>
+  <g font-size="15" fill="#222">
+    <text x="210" y="265" text-anchor="end">1</text>
+    <text x="570" y="265"><tspan font-weight="bold">16  TXD</tspan> &lt;- D5 (GPIO14)</text>
+    <text x="210" y="305" text-anchor="end">2</text>
+    <text x="570" y="305"><tspan font-weight="bold">15  RXD</tspan> -&gt; D6 (GPIO12)</text>
+    <text x="210" y="345" text-anchor="end"><tspan font-weight="bold">3  EN</tspan> -&gt; GND, e.g. pad 9</text>
+    <text x="570" y="345">14</text>
+    <text x="210" y="385" text-anchor="end">4</text>
+    <text x="570" y="385">13</text>
+    <text x="210" y="425" text-anchor="end">5</text>
+    <text x="570" y="425">12</text>
+    <text x="210" y="465" text-anchor="end">6</text>
+    <text x="570" y="465"><tspan font-weight="bold">11  log TX</tspan> (not used)</text>
+    <text x="210" y="505" text-anchor="end">7</text>
+    <text x="570" y="505">10</text>
+    <text x="210" y="545" text-anchor="end"><tspan font-weight="bold">8  VCC 3.3 V</tspan> -&gt; D1 mini 3V3</text>
+    <text x="570" y="545"><tspan font-weight="bold">9  GND</tspan> -&gt; D1 mini G</text>
+  </g>
+  <g font-size="13" fill="#333">
+    <rect x="190" y="610" width="14" height="14" fill="#f2b38c" stroke="#555"/><text x="212" y="622">power</text>
+    <rect x="290" y="610" width="14" height="14" fill="#9fd8c9" stroke="#555"/><text x="312" y="622">signal / control</text>
+    <rect x="450" y="610" width="14" height="14" fill="#d9d9d9" stroke="#555"/><text x="472" y="622">present, not used</text>
+  </g>
+  <text x="390.0" y="656" text-anchor="middle" font-size="12" fill="#666">Pads 3, 8, 9, 15 and 16 checked with a multimeter on a board marked "2025-03-18 V1.4".</text>
+  <text x="390.0" y="673" text-anchor="middle" font-size="12" fill="#666">Pad numbering follows the usual WBR3 layout; check the other pads yourself.</text>
+</svg>

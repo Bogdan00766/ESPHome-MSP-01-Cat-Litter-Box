@@ -1,0 +1,21 @@
+# Example: start the robot vacuum after the cat leaves the litter box.
+# Needs Home Assistant 2024.10 or newer (`triggers:` / `trigger:` syntax).
+# Adjust vacuum.robot and the time window to your setup.
+alias: Vacuum after a cat visit
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.cat_litter_box_cat_present
+    from: "on"
+    to: "off"
+conditions:
+  - condition: time
+    after: "07:30:00"
+    before: "23:59:59"
+  - condition: state
+    entity_id: vacuum.robot
+    state: docked
+actions:
+  - action: vacuum.start
+    target:
+      entity_id: vacuum.robot
+mode: single

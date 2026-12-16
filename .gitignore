@@ -1,0 +1,17 @@
+# secrets
+secrets.yaml
+**/secrets.yaml
+!**/secrets.example.yaml
+
+# ESPHome build output
+.esphome/
+**/.esphome/
+*.bin
+
+# private working material (never publish)
+_private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
