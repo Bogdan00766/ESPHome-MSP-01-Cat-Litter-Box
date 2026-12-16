@@ -1,0 +1,77 @@
+# Two automations for the helpers in helpers.yaml.
+# Create them in the UI: Settings -> Automations -> Create -> Edit in YAML -> paste one at a time.
+# Needs Home Assistant 2024.10 or newer. Entity prefix: cat_litter_box_ (adjust if yours differs).
+
+# --- 1. Match the weight of every visit to the nearest cat ---------------------------------
+alias: Cat litter box - recognise the cat by weight
+description: >-
+  After each visit, picks the cat whose reference weight is closest to the measured weight,
+  as long as it is within the tolerance. Otherwise the visit is "Unknown" and nothing is counted.
+  Every visit is written to the logbook with the raw weight, which helps tuning the references.
+mode: queued
+max: 5
+triggers:
+  # The box publishes the weight once per visit, when the visit ends. The first value after an
+  # ESP restart comes from "unknown", so only the target state is excluded.
+  - trigger: state
+    entity_id: sensor.cat_litter_box_cat_weight
+    not_to:
+      - unavailable
+      - unknown
+conditions:
+  # Ignore empty or zero readings.
+  - condition: numeric_state
+    entity_id: sensor.cat_litter_box_cat_weight
+    above: 1500
+variables:
+  w: "{{ trigger.to_state.state | float(0) }}"
+  tol: "{{ states('input_number.cat_litter_box_weight_tolerance') | float(600) }}"
+  # Index of the closest cat (0, 1, 2), or -1 when none is within the tolerance.
+  idx: >-
+    {% set refs = [
+         states('input_number.cat_litter_box_cat1_weight') | float(0),
+         states('input_number.cat_litter_box_cat2_weight') | float(0),
+         states('input_number.cat_litter_box_cat3_weight') | float(0)] %}
+    {% set ns = namespace(idx=-1, diff=tol + 1) %}
+    {% for ref in refs %}
+      {% set d = (w - ref) | abs %}
+      {% if d <= tol and d < ns.diff %}
+        {% set ns.idx = loop.index0 %}
+        {% set ns.diff = d %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.idx }}
+  # Rename your cats here.
+  cat_name: "{{ ['Cat 1', 'Cat 2', 'Cat 3'][idx] if idx >= 0 else 'Unknown' }}"
+actions:
+  - action: input_text.set_value
+    target:
+      entity_id: input_text.cat_litter_box_last_cat
+    data:
+      value: "{{ cat_name }}"
+  - action: logbook.log
+    data:
+      name: Cat litter box
+      message: "weight {{ w | round(0) | int }} g -> {{ cat_name }}"
+      entity_id: input_text.cat_litter_box_last_cat
+  - if:
+      - condition: template
+        value_template: "{{ idx >= 0 }}"
+    then:
+      - action: counter.increment
+        target:
+          entity_id: "{{ 'counter.cat_litter_box_cat' ~ (idx + 1) ~ '_visits' }}"
+
+# --- 2. Reset the daily counters at midnight (create as a second, separate automation) ---------
+# alias: Cat litter box - reset daily visit counters
+# mode: single
+# triggers:
+#   - trigger: time
+#     at: "00:00:00"
+# actions:
+#   - action: counter.reset
+#     target:
+#       entity_id:
+#         - counter.cat_litter_box_cat1_visits
+#         - counter.cat_litter_box_cat2_visits
+#         - counter.cat_litter_box_cat3_visits

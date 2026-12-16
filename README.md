@@ -81,7 +81,7 @@ If nothing arrives, go to [troubleshooting](docs/troubleshooting.md).
 |---|---|
 | [`esphome/cat-litter-box.yaml`](esphome/cat-litter-box.yaml) | Daily driver. Quiet logs, API encryption, OTA password. |
 | [`esphome/cat-litter-box-debug.yaml`](esphome/cat-litter-box-debug.yaml) | Same, with `DEBUG` logging and raw UART frames as hex. For bring-up and diagnostics. |
-| [`esphome/experimental/cats-by-weight.yaml`](esphome/experimental/cats-by-weight.yaml) | Experiment: tell up to 3 cats apart by weight inside ESPHome. |
+| [`home-assistant/cat-recognition/`](home-assistant/cat-recognition/) | Tell up to 3 cats apart by weight inside Home Assistant (helpers, automations, no re-flash). |
 | [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) | Copy to `secrets.yaml`. Never commit the real one. |
 | [`home-assistant/card.yaml`](home-assistant/card.yaml) | Lovelace card (built-in cards only). |
 | [`home-assistant/automations/vacuum-after-visit.yaml`](home-assistant/automations/vacuum-after-visit.yaml) | Example: start a robot vacuum after a visit. |

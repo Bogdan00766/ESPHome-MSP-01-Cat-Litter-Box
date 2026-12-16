@@ -1,0 +1,58 @@
+# Helpers for telling up to 3 cats apart by weight, done inside Home Assistant.
+# Easiest: create them in the UI instead (Settings -> Devices & services -> Helpers),
+# with the same names. Or save this file as /config/packages/cat_litter_box_cats.yaml
+# (needs `homeassistant: packages: !include_dir_named packages` in configuration.yaml).
+#
+# Do NOT set `initial:` on these. It would reset your values on every Home Assistant restart.
+# After creating them, set the weights once (see README.md in this folder).
+
+input_number:
+  cat_litter_box_cat1_weight:
+    name: Cat litter box Cat 1 weight
+    min: 1000
+    max: 10000
+    step: 10
+    mode: box
+    unit_of_measurement: g
+    icon: mdi:cat
+  cat_litter_box_cat2_weight:
+    name: Cat litter box Cat 2 weight
+    min: 1000
+    max: 10000
+    step: 10
+    mode: box
+    unit_of_measurement: g
+    icon: mdi:cat
+  cat_litter_box_cat3_weight:
+    name: Cat litter box Cat 3 weight
+    min: 1000
+    max: 10000
+    step: 10
+    mode: box
+    unit_of_measurement: g
+    icon: mdi:cat
+  cat_litter_box_weight_tolerance:
+    name: Cat litter box weight tolerance
+    min: 50
+    max: 2000
+    step: 10
+    mode: box
+    unit_of_measurement: g
+    icon: mdi:scale-balance
+
+input_text:
+  cat_litter_box_last_cat:
+    name: Cat litter box last cat
+    max: 50
+    icon: mdi:cat
+
+counter:
+  cat_litter_box_cat1_visits:
+    name: Cat litter box Cat 1 visits
+    icon: mdi:counter
+  cat_litter_box_cat2_visits:
+    name: Cat litter box Cat 2 visits
+    icon: mdi:counter
+  cat_litter_box_cat3_visits:
+    name: Cat litter box Cat 3 visits
+    icon: mdi:counter
