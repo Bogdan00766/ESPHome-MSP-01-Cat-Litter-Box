@@ -1,8 +1,7 @@
 # EXPERIMENTAL: recognize up to 3 cats by weight, entirely inside ESPHome.
 # Based on cat-litter-box.yaml plus template sensors / numbers that match each visit's weight
 # to the closest reference weight (self-adjusting, 10% per matched visit).
-# Works for a household with well-separated weights; the plan is to move this logic
-# into a Home Assistant integration (see the Roadmap in the main README).
+# Works best for a household with well-separated cat weights. Not extensively tested.
 #
 # Wiring: D5 (GPIO14) -> WBR3 pad 16 (TXD), D6 (GPIO12) -> WBR3 pad 15 (RXD), EN (pad 3) -> GND
 # Datapoint map: docs/datapoints.md. Record frame 0x34/0x0B: docs/protocol-0x34-record.md.

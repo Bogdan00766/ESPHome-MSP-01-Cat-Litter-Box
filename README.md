@@ -41,11 +41,7 @@ How to read the product key without a working module: flash `esphome/cat-litter-
 
 1. Open the box and find the WBR3 module on the main board.
 2. Pull the module's **EN pad (pad 3) to GND** with a small bridge. The old module then stays silent. (Or remove it, or lift its pad 8 from the board, see [wiring](hardware/wiring.md).)
-3. Solder the D1 mini: `D5 -> pad 16`, `D6 -> pad 15`, `G -> pad 9 (GND)`, `3V3 -> pad 8`. Straight, not crossed. Details and photos: [hardware/wiring.md](hardware/wiring.md). Do not flood the joints with glue.
-
-   ![Wiring diagram](hardware/wiring.svg)
-
-4. Flash the D1 mini **on the bench, before installing it**, with the box unpowered and USB connected:
+3. Flash the D1 mini **on the bench, before soldering it to the box**, with USB connected and the litter box unpowered and not yet connected to it:
    ```bash
    cd esphome
    cp secrets.example.yaml secrets.yaml   # then edit it, see below
@@ -57,7 +53,11 @@ How to read the product key without a working module: flash `esphome/cat-litter-
    - `wifi_ssid` and `wifi_password`: your network.
 
    `secrets.yaml` is git-ignored. Never commit it.
-5. Install the D1 mini, power the box. The MCU stays silent for 2-3 minutes after a cold start (self-check); the config restarts the ESP automatically after 180 s. Give it a few minutes. The Wi-Fi LED on the panel may stay dark even when everything works, see [known limitations](#known-limitations).
+4. Solder the flashed D1 mini to the board: `D5 -> pad 16`, `D6 -> pad 15`, `G -> pad 9 (GND)`, `3V3 -> pad 8`. Straight, not crossed. Details and photos: [hardware/wiring.md](hardware/wiring.md). Do not flood the joints with glue.
+
+   ![Wiring diagram](hardware/wiring.svg)
+
+5. Place the D1 mini in the housing and power the box. **Do not plug USB into the D1 mini from now on while the box is powered.** The MCU stays silent for 2-3 minutes after a cold start (self-check); the config restarts the ESP automatically after 180 s. Give it a few minutes. The Wi-Fi LED on the panel may stay dark even when everything works, see [known limitations](#known-limitations).
 6. Add the device in Home Assistant (ESPHome integration). Later updates: OTA.
 
 If nothing arrives, go to [troubleshooting](docs/troubleshooting.md).
@@ -110,11 +110,6 @@ The full datapoint map, with confidence levels and the cleaning-cycle log, is in
 - The units of dp14 / dp15 (UV schedule?) are not confirmed.
 - The ACK the config sends for the `0x34/0x0B` record follows the pattern of other `0x34` sub-commands. The MCU accepts it, but it is not in any official documentation.
 - Not compatible with the "Tonepie" litter box project by DivanX10: only dp6 is shared.
-
-## Roadmap
-
-- A Home Assistant integration (separate repo, HACS) to recognize cats by weight, learning from recorder history, with confirmation for a newly detected cat and services like `reassign_last_visit`, `merge_cats`, `retrain`. ESPHome would send it an event with the weight and visit duration after every visit. The ESPHome-only experiment in `esphome/experimental/` is the prototype.
-- Confirm the units of dp14 / dp15 and the meaning of dp113 / dp135 / dp203.
 
 ## Credits
 
