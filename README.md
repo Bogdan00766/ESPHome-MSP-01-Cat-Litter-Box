@@ -1,12 +1,25 @@
-# Tuya MSP-01 Cat Litter Box -> ESPHome (dead Wi-Fi module fix)
+# Tuya MSP-01 cat litter box: Home Assistant integration (ESPHome) and Wi-Fi not working fix
 
-Local, cloud-free control of a cheap Tuya-based automatic litter box, by replacing its dead **Tuya WBR3** Wi-Fi module with a **Wemos D1 mini running ESPHome**. Everything shows up in Home Assistant: cat weight, visits, visit duration, cleaning / refresh / litter replacement, settings and faults.
+**Home Assistant integration for a cheap Tuya-based automatic cat litter box** (sold on AliExpress / Temu, marking **MSP-01**), and a fix for one whose **Wi-Fi stopped working**. Local, cloud-free control of the box, by replacing its dead **Tuya WBR3** Wi-Fi module with a **Wemos D1 mini running ESPHome**. Everything shows up in Home Assistant: cat weight, visits, visit duration, cleaning / refresh / litter replacement, settings and faults.
 
 ![Main board with the WBR3 module](hardware/photos/original-board.jpg)
 
 The box is a clone with unknown manufacturer (marking **MSP-01**, Tuya category `msp`); the brand it is sold under denies making it. The Wi-Fi module died (no pairing AP, no pairing at all), the MCU on the board kept working, so the idea was to talk to the MCU directly over its TuyaMCU UART.
 
 > Status: works on the author's unit. Tested on exactly one box. Use at your own risk, see [Warnings](#warnings).
+
+## Who is this for?
+
+This repo is for you if you have an automatic cat litter box (marking **MSP-01**, Tuya-based, bought on AliExpress / Temu or similar) and:
+
+- **you want it in Home Assistant**, locally, without the Tuya cloud. The box becomes a normal ESPHome device with native entities: cat weight, visits, visit duration, start cleaning / refresh / litter replacement, settings, faults. See [Entities in Home Assistant](#entities-in-home-assistant),
+- the **Wi-Fi does not work**: the box does not appear in the Tuya / Smart Life app, no pairing hotspot (access point) shows up, pairing fails every time,
+- the Wi-Fi module on the board is dead or damaged, but the box still cleans and weighs the cat,
+- the app or the Tuya cloud is gone or unreliable.
+
+The built-in Home Assistant Tuya integration and tuya-local need the box to be online through its own Wi-Fi module, so they cannot help when that module is dead. Here the module is replaced by a Wemos D1 mini (a few euros) running ESPHome, which talks to the box's controller directly. The box keeps its normal functions and gains local control in Home Assistant.
+
+If your box's own Wi-Fi still works, the built-in Tuya integration or tuya-local may already be enough for you. This project needs soldering and is meant for boxes where that is not an option, or for people who want a fully local setup.
 
 ## Is this my litter box?
 
